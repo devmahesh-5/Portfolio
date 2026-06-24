@@ -414,7 +414,7 @@ export default function Home() {
               </button>
             </header>
             <div className="flex-1 overflow-hidden bg-surface-dim">
-              <iframe src="/mahesh_cv.pdf" className="w-full h-full" title="CV" />
+              <iframe src="/Mahesh_Bhandari_CV.pdf" className="w-full h-full" title="CV" />
             </div>
           </div>
         </div>
