@@ -1,23 +1,31 @@
 import React from 'react'
 import { Editor } from '@tinymce/tinymce-react';
-import { Controller, type Control } from 'react-hook-form';
+import { Controller, type Control, type FieldValues, type Path, type PathValue } from 'react-hook-form';
 
-interface RTEProps {
-    name: string;
-    Control: Control<any>;
+type FilePickerMeta = { filetype?: string };
+type BlobInfo = { blobUri(): string };
+type BlobCache = {
+    create(id: string, file: File, base64?: string): BlobInfo;
+    add(blobInfo: BlobInfo): void;
+};
+type TinyMCEWindow = Window & {
+    tinymce?: { activeEditor: { editorUpload: { blobCache: BlobCache } } };
+};
+
+interface RTEProps<T extends FieldValues> {
+    name: Path<T>;
+    Control: Control<T>;
     label?: string;
     defaultValue?: string;
 }
 
-export default function RTE({ name, Control, label, defaultValue = "" }: RTEProps) {
-
+export default function RTE<T extends FieldValues>({ name, Control, defaultValue = "" }: RTEProps<T>) {
     return (
         <div className='w-full'>
-            {/* {label && <label className='inline-block mb-1 pl-1'>{label}</label>} */}
             <Controller
                 name={name}
                 control={Control}
-                defaultValue={defaultValue}
+                defaultValue={defaultValue as PathValue<T, Path<T>>}
                 render={({ field: { onChange, value } }) => (
                     <Editor
                         apiKey={process.env.NEXT_PUBLIC_TINYMCE_API_KEY}
@@ -52,8 +60,11 @@ export default function RTE({ name, Control, label, defaultValue = "" }: RTEProp
 
                             file_picker_types: 'image media',
 
-                            file_picker_callback: (cb: (url: string, meta?: any) => void, value: string, meta: any) => {
-                                // common picker for both image and video
+                            file_picker_callback: (
+                                cb: (url: string, meta?: { title?: string }) => void,
+                                _value: string,
+                                meta: FilePickerMeta,
+                            ) => {
                                 const input = document.createElement('input');
 
                                 if (meta.filetype === 'image') {
@@ -66,18 +77,19 @@ export default function RTE({ name, Control, label, defaultValue = "" }: RTEProp
                                     input.setAttribute('accept', 'video/*');
                                 }
 
-                                input.addEventListener('change', (e) => {
-                                    const file = (e.target as HTMLInputElement)?.files?.[0];
+                                input.addEventListener('change', (event) => {
+                                    const file = (event.target as HTMLInputElement)?.files?.[0];
                                     if (!file) return;
 
                                     const reader = new FileReader();
 
                                     reader.addEventListener('load', () => {
-                                        const id = 'blobid' + new Date().getTime();
-                                        const blobCache = (window as any).tinymce.activeEditor.editorUpload.blobCache;
+                                        const blobCache = (window as TinyMCEWindow).tinymce?.activeEditor.editorUpload.blobCache;
+                                        if (!blobCache) return;
 
+                                        const id = 'blobid' + new Date().getTime();
                                         const result = reader.result;
-                                        let base64;
+                                        let base64: string | undefined;
 
                                         if (typeof result === 'string') {
                                             base64 = result.split(',')[1];
@@ -110,7 +122,5 @@ export default function RTE({ name, Control, label, defaultValue = "" }: RTEProp
                 )}
             />
         </div>
-
-
     )
 }

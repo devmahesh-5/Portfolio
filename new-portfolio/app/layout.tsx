@@ -1,88 +1,88 @@
-import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ReduxProvider } from "@/app/Providers";
+import { siteConfig } from "@/lib/data/site";
 
-const inter = Inter({
-  variable: "--font-inter",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Mahesh Bhandari | Full Stack Developer",
-  description: "Portfolio of Mahesh Bhandari, a Full Stack Developer from Nepal specializing in React, Next.js, Node.js, and MongoDB. View projects, skills, and blog posts.",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: `${siteConfig.name} — ${siteConfig.title}`,
+    template: `%s — ${siteConfig.name}`,
+  },
+  description: `${siteConfig.description} Based in ${siteConfig.location}. Projects, notes and certifications by ${siteConfig.name}.`,
   keywords: [
     "Mahesh Bhandari",
-    "Portfolio",
-    "Web Developer",
-    "Full Stack Developer",
+    "Software Engineer",
+    "Computer Engineering",
+    "Cloud Engineering",
+    "Distributed Systems",
+    "Applied AI",
     "Next.js",
-    "React",
-    "Node.js",
-    "MongoDB",
     "Nepal",
   ],
-  authors: [{ name: "Mahesh Bhandari" }],
+  authors: [{ name: siteConfig.name }],
   openGraph: {
-    title: "Mahesh Bhandari | Full Stack Developer",
-    description: "Portfolio of Mahesh Bhandari, a Full Stack Developer from Nepal.",
-    url: "https://bhandarimahesh.com.np",
-    siteName: "Mahesh Bhandari Portfolio",
+    title: `${siteConfig.name} — ${siteConfig.title}`,
+    description: siteConfig.description,
+    url: "/",
+    siteName: `${siteConfig.name} Portfolio`,
     locale: "en_US",
     type: "website",
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Mahesh Bhandari | Full Stack Developer",
-    description: "Portfolio of Mahesh Bhandari, a Full Stack Developer from Nepal.",
+    card: "summary",
+    title: `${siteConfig.name} — ${siteConfig.title}`,
+    description: siteConfig.description,
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-    },
+    googleBot: { index: true, follow: true },
   },
-  alternates: {
-    canonical: "https://bhandarimahesh.com.np",
-  },
+  alternates: { canonical: "/" },
   icons: {
     icon: "/logo.png",
     apple: "/logo.png",
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAFAF9" },
+    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+  ],
+};
+
+const themeScript = `(function(){try{var t=localStorage.getItem('theme');var dark=t==='dark'||((!t||t==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',dark)}catch(e){}})();`;
+
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
-          rel="stylesheet"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL@20..48,100..700,0..1,-50..200&display=swap"
-          rel="stylesheet"
-        />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body
-        className={`${inter.variable} ${jetbrainsMono.variable} font-sans bg-background text-on-surface min-h-screen grid-bg selection:bg-primary-fixed-dim/30 selection:text-on-primary-fixed`}
-      >
-        <ReduxProvider>
-          {children}
-        </ReduxProvider>
+      <body className={`${geist.variable} ${geistMono.variable}`}>
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:border focus:border-border focus:bg-background focus:px-3 focus:py-2 focus:text-sm"
+        >
+          Skip to content
+        </a>
+        {children}
       </body>
     </html>
   );

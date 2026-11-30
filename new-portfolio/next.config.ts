@@ -1,17 +1,17 @@
 import type { NextConfig } from "next";
 
-declare module "next" {
-  interface NextConfig {
-    eslint?: {
-      ignoreDuringBuilds?: boolean;
-    };
-  }
-}
-
 const nextConfig: NextConfig = {
-  eslint: {
-    // Skip ESLint checks during builds
-    ignoreDuringBuilds: true,
+  turbopack: {
+    // This project lives beside other packages with their own lockfiles.
+    root: process.cwd(),
+  },
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+      },
+    ],
   },
 };
 
