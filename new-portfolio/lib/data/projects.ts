@@ -73,8 +73,9 @@ export const projects: Project[] = [
       "An EdTech platform with online courses, live classes and in-app tutoring, delivered for a paying client.",
     year: "2025",
     tech: ["React", "Node.js", "MongoDB"],
+    github: "https://github.com/devmahesh-5/Sikshya-Kendra",
     image: "/sk.png",
-    live: "https://sikshyakendra.com/",
+    live: "https://handwriting-training-center.vercel.app/",
     detail: {
       problem:
         "Students needed one place to discover courses, join live classes and get tutoring across subjects.",

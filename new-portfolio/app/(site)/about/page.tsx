@@ -36,13 +36,13 @@ export default function AboutPage() {
       </Section>
 
       <Section title="Education">
-        <div className="border-b border-border py-4">
+        <div className="border-b border-border py-4 last:border-b-0">
           <h3 className="text-sm font-medium">
             BE in Computer Engineering — Pulchowk Engineering Campus, Tribhuvan University
           </h3>
           <p className="meta mt-1">2023 – present · Lalitpur, Nepal</p>
         </div>
-        <div className="border-b border-border py-4">
+        <div className="border-b border-border py-4 last:border-b-0">
           <h3 className="text-sm font-medium">
             +2 in Computer Science — Himalayan Whitehouse International College
           </h3>

@@ -75,6 +75,7 @@ export function BlogPostView({ id }: { id: string }) {
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
       setCopied(false);
     }
@@ -96,33 +97,39 @@ export function BlogPostView({ id }: { id: string }) {
     );
   }
 
+  const tags = Array.isArray(post.tags)
+    ? post.tags.map((tag) => tag.trim()).filter(Boolean)
+    : [];
+
   return (
-    <article className="py-10">
+    <article className="py-10 sm:py-14">
       <Link href="/notes" className="arrow-link text-sm text-muted hover:text-accent">
         <ArrowLeft size={15} aria-hidden="true" /> Notes
       </Link>
 
-      <p className="meta mt-8">
-        {formatDate(post.createdAt)}
-        {post.category ? ` · ${post.category}` : ""}
-        {post.readTime ? (
-          <>
-            {" · "}
-            <Clock size={12} className="inline align-[-2px]" aria-hidden="true" /> {post.readTime}
-          </>
-        ) : null}
-      </p>
+      <header className="mt-8 border-b border-border pb-8">
+        <p className="meta">
+          {formatDate(post.createdAt)}
+          {post.category ? ` · ${post.category}` : ""}
+          {post.readTime ? (
+            <>
+              {" · "}
+              <Clock size={12} className="inline align-[-2px]" aria-hidden="true" /> {post.readTime}
+            </>
+          ) : null}
+        </p>
 
-      <h1 className="mt-3 text-[2rem] font-semibold leading-tight tracking-tight sm:text-[2.25rem]">
-        {post.title}
-      </h1>
+        <h1 className="mt-3 text-[2rem] font-semibold leading-tight tracking-tight sm:text-[2.25rem]">
+          {post.title}
+        </h1>
 
-      {post.author && <p className="meta mt-4">By {post.author}</p>}
+        {post.author && <p className="meta mt-4">By {post.author}</p>}
+      </header>
 
       {post.thumbnail && (
         <Image
           src={post.thumbnail}
-          alt=""
+          alt={post.title}
           width={800}
           height={420}
           className="mt-8 aspect-[2/1] w-full rounded-lg border border-border object-cover"
@@ -132,23 +139,31 @@ export function BlogPostView({ id }: { id: string }) {
 
       <div className="blog-content mt-8" dangerouslySetInnerHTML={{ __html: post.content }} />
 
-      {post.tags && post.tags.length > 0 && (
-        <div className="mt-10 border-t border-border pt-5">
-          <p className="meta">{post.tags.map((tag) => `#${tag}`).join("  ")}</p>
+      {tags.length > 0 && (
+        <div className="mt-10 flex flex-wrap gap-1.5 border-t border-border pt-6">
+          {tags.map((tag) => (
+            <span key={tag} className="tag">
+              #{tag}
+            </span>
+          ))}
         </div>
       )}
 
-      <div className="mt-8 flex flex-wrap items-center gap-5 text-sm text-muted">
-        <button type="button" onClick={share} className="arrow-link hover:text-accent">
+      <div className="mt-8 flex flex-wrap items-center gap-6 text-sm text-muted">
+        <button
+          type="button"
+          onClick={share}
+          className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-accent"
+        >
           <Share2 size={14} aria-hidden="true" /> {copied ? "Link copied" : "Copy link"}
         </button>
         {isAuthenticated && (
-          <a
+          <Link
             href={`/blogs/edit/${post._id}`}
-            className="arrow-link hover:text-accent"
+            className="inline-flex items-center gap-1.5 transition-colors duration-150 hover:text-accent"
           >
             <Edit3 size={14} aria-hidden="true" /> Edit
-          </a>
+          </Link>
         )}
         <Link href="/notes" className="arrow-link hover:text-accent">
           All notes <ArrowUpRight size={14} aria-hidden="true" />

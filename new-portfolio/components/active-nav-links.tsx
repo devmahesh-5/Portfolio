@@ -24,7 +24,7 @@ export function ActiveNavLinks() {
             key={link.href}
             href={link.href}
             aria-current={active ? "page" : undefined}
-            className={`shrink-0 text-sm transition-colors duration-150 hover:text-foreground ${
+            className={`shrink-0 text-[13px] transition-colors duration-150 hover:text-foreground sm:text-sm ${
               active ? "accent font-medium" : "text-muted"
             }`}
           >

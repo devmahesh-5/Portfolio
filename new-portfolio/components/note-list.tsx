@@ -13,7 +13,7 @@ export function NoteList({ notes }: { notes: Note[] }) {
         <Link
           key={note.id}
           href={`/notes/${encodeURIComponent(note.slug)}`}
-          className="group flex items-start justify-between gap-6 border-b border-border py-4"
+          className="group flex items-start justify-between gap-6 border-b border-border py-4 last:border-b-0"
         >
           <div className="min-w-0">
             <p className="meta">

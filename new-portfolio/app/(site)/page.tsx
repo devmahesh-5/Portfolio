@@ -3,12 +3,7 @@ import { ArrowUpRight, FileText, Github, Linkedin, Mail, MapPin } from "lucide-r
 import { NoteList } from "@/components/note-list";
 import { ProjectList } from "@/components/project-list";
 import { Section } from "@/components/section";
-import {
-  certifications,
-  exploring,
-  siteConfig,
-  skillGroups,
-} from "@/lib/data/site";
+import { certifications, siteConfig } from "@/lib/data/site";
 import { featuredProjects } from "@/lib/data/projects";
 import { getNotes } from "@/lib/data/notes";
 
@@ -36,21 +31,23 @@ export default async function HomePage() {
   return (
     <div className="py-10 sm:py-14">
       <section aria-labelledby="hero-heading">
-       
-
-        <h1 id="hero-heading" className="hero-title mt-5">
+        <h1 id="hero-heading" className="hero-title">
           {siteConfig.name}
         </h1>
-        <p className="meta mt-2">Build. Learn. Explore.</p>
-        <p className="mt-3 text-base text-muted sm:text-lg">{siteConfig.title}</p>
-
-        <p className="mt-6 max-w-[62ch] text-base">{siteConfig.description}</p>
-        <p className="meta mt-3">
-          Interested in cloud engineering, distributed systems, software development and applied AI.
+        <p className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-base text-muted sm:text-lg">
+          <span>{siteConfig.title}</span>
+          <span aria-hidden="true" className="text-border">·</span>
+          <span className="inline-flex items-center gap-1.5 text-sm">
+            <MapPin size={14} aria-hidden="true" />
+            {siteConfig.location}
+          </span>
         </p>
-        <p className="meta mt-3 inline-flex items-center gap-1.5">
-          <MapPin size={13} aria-hidden="true" />
-          {siteConfig.location}
+
+        <p className="mt-6 max-w-[62ch] text-base">
+          {siteConfig.description}{" "}
+          <span className="text-muted">
+            Interested in cloud engineering, distributed systems, software development, and applied AI.
+          </span>
         </p>
 
         <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
@@ -92,7 +89,7 @@ export default async function HomePage() {
           {certifications.map((cert) => (
             <div
               key={cert.title}
-              className="flex items-start justify-between gap-4 border-b border-border py-4"
+              className="flex items-center justify-between gap-4 border-b border-border py-4 last:border-b-0"
             >
               <div className="min-w-0">
                 {cert.href ? (
@@ -119,14 +116,14 @@ export default async function HomePage() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`View ${cert.title} image`}
-                  className="group shrink-0 rounded-md border border-border p-1 transition-colors duration-150 hover:border-accent"
+                  className="shrink-0 rounded-md border border-border p-1 transition-colors duration-150 hover:border-accent"
                 >
                   <Image
                     src={cert.image}
                     alt={`${cert.title} certificate`}
-                    width={160}
-                    height={110}
-                    className="h-16 w-24 rounded object-contain sm:h-20 sm:w-32"
+                    width={128}
+                    height={80}
+                    className="h-14 w-22 rounded object-contain sm:h-16 sm:w-28"
                   />
                 </a>
               )}
@@ -136,45 +133,10 @@ export default async function HomePage() {
       </Section>
 
       <Section id="about" title="About" action={{ label: "More", href: "/about" }}>
-        <div className="max-w-[65ch] space-y-3 text-sm sm:text-base">
-          <p>
-            I&apos;m a Computer Engineering student at Pulchowk Engineering Campus, currently in my
-            sixth semester. I started with frontend work and moved into full-stack development, so
-            most of what I build touches APIs, databases and deployment.
-          </p>
-          <p>
-            Lately I&apos;ve been focused on cloud computing and distributed systems — how services
-            are structured, deployed and kept reliable. I&apos;m also working through applied AI,
-            especially transformers and retrieval-based systems.
-          </p>
-        </div>
-      </Section>
-
-      <Section id="skills" title="Technical skills">
-        <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
-          {skillGroups.map((group) => (
-            <div key={group.title}>
-              <h3 className="text-sm font-medium">{group.title}</h3>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {group.skills.map((skill) => (
-                  <span key={skill} className="tag">
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="exploring" title="Currently exploring">
-        <p className="meta">
-          {exploring.map((item, index) => (
-            <span key={item}>
-              {index > 0 && <span className="mx-2 text-border">/</span>}
-              {item}
-            </span>
-          ))}
+        <p className="max-w-[65ch] text-sm sm:text-base">
+          I&apos;m a Computer Engineering student at Pulchowk Engineering Campus, currently in my
+          sixth semester. Most of what I build spans full-stack applications, APIs, cloud
+          infrastructure, and applied AI — from transformers to retrieval-augmented systems.
         </p>
       </Section>
 

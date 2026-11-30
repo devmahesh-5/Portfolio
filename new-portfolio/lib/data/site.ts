@@ -5,7 +5,7 @@ export const siteConfig = {
   description:
     "I build software, explore cloud infrastructure, and enjoy understanding how systems work.",
   location: "Kathmandu, Nepal",
-  url: "https://www.mahesh31.com.np",
+  url: "https://www.bhandarimahesh.com.np/",
   email: "n31mahesh@gmail.com",
   github: "https://github.com/devmahesh-5",
   linkedin: "https://www.linkedin.com/in/mahesh-bhandari-b901a4312/",
@@ -25,7 +25,7 @@ export const certifications = [
     issuer: "Amazon Web Services · SAA-C03",
     year: "",
     // Add the AWS badge/certificate to /public, then point this to it.
-    image: "",
+    image: "/aws-saa.png",
     href: "",
   },
   {
@@ -63,7 +63,7 @@ export const skillGroups = [
   },
   {
     title: "DevOps & Tools",
-    skills: ["Git", "GitHub Actions", "Docker", "Postman", "Bash", "VS Code"],
+    skills: ["Git", "Postman", "Bash", "VS Code"],
   },
   {
     title: "AI & Machine Learning",
